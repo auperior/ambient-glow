@@ -1,0 +1,56 @@
+/* ---- glow layer ---- */
+.ag-wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.ag-canvas {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  will-change: opacity;
+  transition: opacity 0.35s ease;
+}
+
+/* Let the glow spill outside the player, and keep the player + page text above it */
+html.ag-active ytd-watch-flexy #movie_player {
+  position: relative;
+  z-index: 1;
+}
+html.ag-active ytd-watch-flexy #player-container-outer,
+html.ag-active ytd-watch-flexy #player-container-inner,
+html.ag-active ytd-watch-flexy #player-container,
+html.ag-active ytd-watch-flexy #full-bleed-container,
+html.ag-active ytd-watch-flexy #player-full-bleed-container,
+html.ag-active ytd-watch-flexy #player,
+html.ag-active ytd-watch-flexy ytd-player,
+html.ag-active ytd-watch-flexy ytd-player #container,
+html.ag-active ytd-watch-flexy #primary,
+html.ag-active ytd-watch-flexy #primary-inner {
+  overflow: visible !important;
+}
+html.ag-active ytd-watch-flexy #below,
+html.ag-active ytd-watch-flexy #secondary {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- player control-bar button ---- */
+.ag-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.ag-btn svg { width: 100%; height: 100%; }
+.ag-btn .ag-outer { transition: opacity 0.2s ease; }
+.ag-btn.ag-off .ag-outer { opacity: 0.25; }
+.ag-btn.ag-off .ag-inner { opacity: 0.6; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ag-canvas, .ag-btn .ag-outer { transition: none; }
+}
